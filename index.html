@@ -248,11 +248,19 @@ table.mo td{text-align:center;padding:8px 3px;border-radius:6px;white-space:nowr
 #contact .btn{border-color:#fff;color:#fff}
 #contact .btn.pri{background:#fff;color:#0b4f56}
 blockquote{margin:24px 0 0;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.1);max-width:70ch;font-size:16px;color:#fff}
+
+.cdet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:24px;max-width:760px}
+.cdet div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-radius:14px;background:rgba(255,255,255,.1)}
+.cdet small{display:block;color:#cde4e5;font-size:13px}
+.cdet a{color:#fff;font-weight:700;font-size:17px;text-decoration:none;overflow-wrap:anywhere}
+.cdet a:hover{text-decoration:underline}
+.cdet button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer;font-weight:600;flex:none}
 footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
 </style>
 <section class="band" id="contact"><div class="wrap">
   <h2>Looking for Data Analyst and Python Developer roles</h2>
   <p class="lede">Based in Delhi and open to relocating. Here is a short intro you can copy straight into a note or a referral.</p>
+  <div class="cdet"><div><span><small>Email</small><a href="mailto:hrshtchwl@gmail.com">hrshtchwl@gmail.com</a></span><button type="button" data-copy="hrshtchwl@gmail.com">Copy</button></div><div><span><small>Phone</small><a href="tel:+919718278933">+91 97182 78933</a></span><button type="button" data-copy="+91 9718278933">Copy</button></div></div>
   <blockquote id="pitch">Data Analyst and Python Developer at an algorithmic trading startup. I build market-data ETL pipelines, automated backtest reporting for 60+ strategies (reporting time cut by about 60%), live backtest-vs-actual monitoring and AWS Linux servers. Python, SQL, Pandas, Streamlit, AWS.</blockquote>
   <div class="cta"><button type="button" class="btn pri" id="cpi">Copy intro</button><a class="btn" href="https://github.com/harshit-chawla" target="_blank" rel="noopener">GitHub: harshit-chawla</a><span id="cpst" aria-live="polite" style="align-self:center;color:#cde4e5"></span></div>
 </div></section>
@@ -401,6 +409,7 @@ $('ctl').addEventListener('submit',e=>e.preventDefault());
 const copyText=(txt,el)=>{navigator.clipboard.writeText(txt).then(()=>{el.textContent='Copied'},()=>{el.textContent='Your browser blocked copying'});setTimeout(()=>{el.textContent=''},2500)};
 $('copy').addEventListener('click',()=>{if(!S)return;const l=S.pts[S.pts.length-1];copyText(`Simulated backtest (${S.pts.length} trading days to ${fd(l.t)}), capital ${inr(S.cap)}\nNet P&L: ${sg(S.net)} (${pct(S.net/S.cap)})\nMax drawdown: ${inr(S.mdd)} (${pct(S.mdd/S.cap)})\nWinning days: ${(S.wins/S.pts.length*100).toFixed(1)}%\nAverage month: ${sg(S.avgM)}\nReturn / drawdown: ${S.mdd<0?(S.net/-S.mdd).toFixed(2):'n/a'}`,$('cst'))});
 $('cpi').addEventListener('click',()=>copyText($('pitch').textContent,$('cpst')));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const o=b.textContent;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied'},()=>{b.textContent='Blocked'});setTimeout(()=>{b.textContent=o},2000)}));
 const ro=new ResizeObserver(()=>draw());ro.observe($('eq'));
 run();
 }
